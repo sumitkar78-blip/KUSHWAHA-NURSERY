@@ -1,0 +1,6 @@
+{
+  "name": "Kushwaha Nursery",
+  "description": "Luxury botanical nursery offering curated indoor plants, outdoor flowering gardens, estate plantations, and tailored landscaping consultations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
