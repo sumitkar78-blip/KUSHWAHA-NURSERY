@@ -1,29 +1,2517 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kushwaha Nursery — Botanical Curation, Flowering Gardens & Plantations</title>
-    <meta
-      name="description"
-      content="Kushwaha Nursery cultivates architectural indoor plants, outdoor flowering gardens, and estate plantations for homes, resorts, and commercial landscapes."
-    />
-    <meta property="og:title" content="Kushwaha Nursery" />
-    <meta
-      property="og:description"
-      content="Luxury botanical nursery offering curated indoor plants, outdoor flowering gardens, estate plantations, and tailored landscaping consultations."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F6F7F5] text-[#15231B] antialiased selection:bg-[#1B3B2B] selection:text-[#F6F7F5]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142f21">
+  <meta name="description" content="Discover Kushwaha Nursery's indoor plants, outdoor greenery, flowering plants, garden design and professional plantation services.">
+  <title>Kushwaha Nursery — Plants, Gardens &amp; Plantation Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23173425'/%3E%3Cpath d='M31 53V26M31 38C17 29 23 15 31 7C41 17 45 28 31 38ZM30 47C15 47 8 37 6 23C22 24 30 33 30 47ZM32 47C47 47 54 37 57 23C41 24 32 33 32 47Z' fill='none' stroke='%23e4ebbd' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    document.addEventListener('error', function (event) {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      const backup = image.dataset.backup;
+      if (backup) {
+        delete image.dataset.backup;
+        image.removeAttribute('srcset');
+        image.src = 'https://images.pexels.com/photos/' + backup + '/pexels-photo-' + backup + '.jpeg?auto=compress&cs=tinysrgb&w=1800';
+      } else {
+        image.classList.add('image-unavailable');
+      }
+    }, true);
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --paper: #f8f8f1;
+      --paper-light: #fdfdf8;
+      --sage: #e9eee1;
+      --ink: #183a2a;
+      --deep: #102d20;
+      --olive: #627a4c;
+      --muted: #617064;
+      --accent: #e1ebbb;
+      --cream: #faf9ef;
+      --line: #dce2d5;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --edge: clamp(32px, 6.25vw, 118px);
+      --content-width: 1510px;
+      --header-height: clamp(84px, 6.6vw, 100px);
+      --radius: 18px;
+      --ease: cubic-bezier(.22,.65,.3,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 75px;
+      -webkit-text-size-adjust: 100%;
+    }
+    html.overlay-open { overflow: hidden; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, h4, p, figure, ul, ol { margin: 0; }
+    ul, ol { list-style: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:disabled { cursor: default; }
+    input, select, textarea { min-width: 0; }
+    img { display: block; max-width: 100%; }
+    img.image-unavailable { opacity: 0 !important; }
+    svg { display: block; flex-shrink: 0; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #9cb66e; outline-offset: 5px; }
+    ::selection { background: #d8e5b6; color: var(--deep); }
+    .icon {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .wrap {
+      width: min(var(--content-width), calc(100% - 2 * var(--edge)));
+      margin-inline: auto;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 300;
+      top: 10px;
+      left: 10px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: var(--deep);
+      background: var(--cream);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--olive);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow .sprig {
+      width: 39px;
+      height: 25px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(48px, 4.25vw, 72px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.045em;
+    }
+    .section-title em {
+      color: var(--olive);
+      font-weight: 500;
+      font-style: italic;
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(26px, 2.25vw, 38px);
+    }
+    .body-copy {
+      color: var(--muted);
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.85;
+    }
+    .btn {
+      min-height: 55px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 0 28px;
+      border: 1px solid transparent;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease), box-shadow .3s;
+    }
+    .btn .icon { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover .arrow-right { transform: translateX(4px); }
+    .btn:hover .arrow-diagonal { transform: translate(3px,-3px); }
+    .btn:active { transform: translateY(0); }
+    .btn-accent { background: var(--accent); color: var(--deep); }
+    .btn-accent:hover { background: #f1f6d8; box-shadow: 0 7px 24px #061c1328; }
+    .btn-cream { color: var(--deep); background: var(--cream); }
+    .btn-cream:hover { background: var(--accent); }
+    .btn-outline {
+      color: white;
+      border-color: rgba(255,255,255,.63);
+      background: rgba(18,43,28,.09);
+    }
+    .btn-outline:hover { background: var(--cream); color: var(--deep); border-color: var(--cream); }
+    .btn-dark { color: var(--cream); background: var(--ink); }
+    .btn-dark:hover { background: #315a3e; box-shadow: 0 7px 22px #17382924; }
+    .btn-soft { border-color: #c6d4c0; background: transparent; color: var(--ink); }
+    .btn-soft:hover { background: var(--sage); }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: fit-content;
+      padding: 3px 0 6px;
+      border-bottom: 1px solid currentColor;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      white-space: nowrap;
+      transition: color .25s;
+    }
+    .text-link .icon { width: 19px; height: 19px; transition: transform .25s var(--ease); }
+    .text-link:hover { color: var(--olive); }
+    .text-link:hover .icon { transform: translate(3px,-3px); }
+    .circle-btn {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .25s, color .25s, border-color .25s, opacity .25s;
+    }
+    .circle-btn .icon { width: 21px; height: 21px; }
+    .circle-btn:not(:disabled):hover { color: var(--cream); border-color: var(--ink); background: var(--ink); }
+    .circle-btn:disabled { opacity: .3; }
+    .circle-btn.light { color: var(--cream); border-color: rgba(255,255,255,.65); }
+    .circle-btn.light:hover { color: var(--ink); border-color: var(--cream); background: var(--cream); }
+    .arrow-group { display: flex; gap: 11px; align-items: center; }
+    .arrow-left { transform: rotate(180deg); }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      right: 0;
+      left: 0;
+      color: var(--cream);
+      transition: background .35s, color .35s, box-shadow .35s, backdrop-filter .35s;
+    }
+    .header-bar {
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      transition: height .35s var(--ease), border-color .35s;
+    }
+    .site-header.solid, .site-header.menu-open {
+      background: rgba(248,248,241,.97);
+      color: var(--ink);
+      box-shadow: 0 4px 25px rgba(11,38,24,.07);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .site-header.solid .header-bar { height: 76px; border-color: transparent; }
+    .site-header.menu-open .header-bar { border-color: var(--line); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      color: inherit;
+    }
+    .brand-mark {
+      width: 47px;
+      height: 53px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      color: var(--accent);
+    }
+    .solid .brand-mark, .menu-open .brand-mark { color: #567448; }
+    .brand-type { display: flex; flex-direction: column; gap: 6px; }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: .9;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: .4em;
+      text-indent: .4em;
+      text-transform: uppercase;
+    }
+    .brand-sub::before, .brand-sub::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: currentColor;
+      opacity: .65;
+    }
+    .nav-list { display: flex; align-items: center; gap: clamp(23px, 3vw, 54px); }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      white-space: nowrap;
+      color: inherit;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform .3s var(--ease);
+    }
+    .solid .nav-link::after, .menu-open .nav-link::after { background: var(--olive); }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    .nav-link .chevron { width: 15px; height: 15px; transition: transform .25s; }
+    .nav-link[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .nav-plant-group { position: relative; }
+    .plant-dropdown {
+      position: absolute;
+      top: calc(100% + 13px);
+      left: -24px;
+      width: 245px;
+      padding: 11px;
+      background: var(--paper-light);
+      color: var(--ink);
+      box-shadow: 0 16px 50px rgba(8,35,20,.2);
+      border-radius: 16px;
+      animation: dropdownIn .23s var(--ease) both;
+    }
+    @keyframes dropdownIn {
+      from { opacity: 0; transform: translateY(-7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .plant-dropdown a, .plant-dropdown button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      line-height: 1.4;
+      text-align: left;
+      font-weight: 500;
+    }
+    .plant-dropdown a:hover, .plant-dropdown button:hover { background: var(--sage); }
+    .plant-dropdown .dropdown-overview {
+      font-weight: 600;
+      justify-content: space-between;
+    }
+    .dropdown-rule { height: 1px; margin: 6px 12px; background: var(--line); }
+    .plant-dropdown .icon { color: var(--olive); width: 19px; height: 19px; }
+    .header-actions { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-inquiry { min-height: 46px; padding-inline: 23px; gap: 17px; font-size: 14px; }
+    .header-inquiry .icon { width: 18px; height: 18px; }
+    .solid .header-inquiry, .menu-open .header-inquiry { background: var(--ink); color: var(--cream); }
+    .solid .header-inquiry:hover, .menu-open .header-inquiry:hover { background: #315a3e; }
+    .menu-toggle {
+      width: 36px;
+      height: 42px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .menu-toggle span { display: block; width: 25px; height: 1.6px; background: currentColor; transition: transform .3s; }
+    .menu-open .menu-toggle span:first-child { transform: translateY(3.8px) rotate(45deg); }
+    .menu-open .menu-toggle span:last-child { transform: translateY(-3.8px) rotate(-45deg); }
+    .nav-shade {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5,28,16,.5);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: clamp(610px, 76vh, 880px);
+      min-height: clamp(610px, 76svh, 880px);
+      color: var(--cream);
+      background: radial-gradient(ellipse at 80% 20%,#507443,#183e28 55%,#0e271b 100%);
+    }
+    .hero-photos, .hero-photo, .hero-shading {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-photos { z-index: -3; overflow: hidden; }
+    .hero-photo {
+      object-fit: cover;
+      object-position: 60% 51%;
+      opacity: 0;
+      transform: scale(1.04);
+      filter: saturate(.98);
+      transition: opacity .95s var(--ease), transform 16s linear;
+    }
+    .hero-photo.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hero-photo:first-child { filter: brightness(1.08) saturate(.94); }
+    .hero-photo:nth-child(2) { object-position: 60% 52%; }
+    .hero-photo:nth-child(3) { object-position: 50% 56%; }
+    .hero-photo:nth-child(4) { object-position: 50% 55%; }
+    .hero-shading {
+      z-index: -2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(3,20,12,.51) 0%, rgba(5,22,13,.04) 32%, rgba(5,22,13,.01) 62%, rgba(3,18,9,.34) 100%),
+        linear-gradient(90deg, rgba(5,29,18,.87) 0%, rgba(5,29,18,.69) 29%, rgba(5,27,15,.37) 51%, rgba(9,29,15,.05) 79%),
+        radial-gradient(ellipse at 88% 9%, rgba(222,208,125,.15), transparent 47%);
+    }
+    .hero-content {
+      position: relative;
+      padding-top: calc(var(--header-height) + 49px);
+      padding-bottom: 88px;
+    }
+    .hero-copy { width: fit-content; max-width: 100%; }
+    .hero .eyebrow { color: var(--accent); }
+    .hero-title {
+      margin: 19px 0 25px -.035em;
+      font: 500 clamp(79px, min(7.55vw, 12.25vh), 128px)/.945 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .hero-title span, .hero-title em { display: block; white-space: nowrap; }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -.047em;
+    }
+    .hero-description {
+      max-width: 515px;
+      color: rgba(255,255,250,.91);
+      font-size: clamp(16px, 1.23vw, 19px);
+      font-weight: 400;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 15px; margin-top: 32px; }
+    .hero-actions .btn-outline { padding-inline: 31px; }
+    .hero-controls {
+      position: absolute;
+      bottom: clamp(36px, 4.8vh, 58px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .hero-pager { display: flex; align-items: center; gap: 27px; pointer-events: auto; }
+    .slide-count {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: white;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: .035em;
+      font-variant-numeric: tabular-nums;
+    }
+    .slide-count .total { color: rgba(255,255,255,.72); }
+    .slide-meter {
+      width: clamp(80px, 8vw, 130px);
+      height: 2px;
+      overflow: hidden;
+      background: rgba(255,255,255,.35);
+    }
+    .slide-meter-fill {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: var(--cream);
+      transition: width .6s var(--ease);
+    }
+    .hero-pager .circle-btn { background-color: rgba(8,29,16,.13); }
+    .hero-pager .circle-btn:hover { background-color: var(--cream); }
+
+    /* Plant collections */
+    .collections {
+      position: relative;
+      padding: clamp(45px, 3.9vw, 70px) 0 clamp(85px, 7.4vw, 125px);
+    }
+    .collections .section-heading { align-items: center; }
+    .collections .text-link { margin-top: 10px; }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: clamp(15px, 1.62vw, 28px);
+    }
+    .collection-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      aspect-ratio: .845;
+      border-radius: var(--radius);
+      text-align: left;
+      color: white;
+      background: #7c9472;
+      transition: transform .45s var(--ease), box-shadow .45s;
+    }
+    .collection-card:nth-child(2) { background: #65794c; }
+    .collection-card:nth-child(3) { background: #aa756c; }
+    .collection-card:nth-child(4) { background: #486345; }
+    .collection-card > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transition: transform .85s var(--ease), filter .5s;
+    }
+    .collection-card:nth-child(1) > img { object-position: 48% 55%; }
+    .collection-card:nth-child(2) > img { object-position: 55% 50%; }
+    .collection-card:nth-child(3) > img { object-position: 53% 50%; }
+    .collection-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to top, rgba(5,28,16,.76), rgba(7,29,17,.12) 37%, transparent 65%);
+    }
+    .card-bottom {
+      position: absolute;
+      right: clamp(16px, 1.55vw, 26px);
+      bottom: clamp(19px, 1.85vw, 30px);
+      left: clamp(16px, 1.55vw, 26px);
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-name {
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.16vw, 37px);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -.035em;
+    }
+    .card-arrow {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: clamp(32px, 2.82vw, 46px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      transition: color .3s, background .3s, transform .35s var(--ease);
+    }
+    .card-arrow .icon { width: 19px; height: 19px; }
+    .collection-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px #1d3a2821; }
+    .collection-card:hover > img { transform: scale(1.065); }
+    .collection-card:hover .card-arrow { background: var(--cream); color: var(--ink); transform: rotate(8deg); }
+
+    /* Services and story */
+    .services { padding-block: clamp(75px, 7.2vw, 122px); background: var(--sage); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(58px, 8.2vw, 150px);
+    }
+    .section-copy .section-title { margin-top: 15px; margin-bottom: 22px; }
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #9dae8a;
+      isolation: isolate;
+    }
+    .photo-frame > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease);
+    }
+    .photo-frame:hover > img { transform: scale(1.035); }
+    .services-visual { aspect-ratio: .96; min-height: 490px; }
+    .services-visual > img { object-position: center; }
+    .service-list { margin-top: 30px; border-top: 1px solid #c7d1be; }
+    .service-item { border-bottom: 1px solid #c7d1be; }
+    .service-item summary {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 19px 0;
+      cursor: pointer;
+      list-style: none;
+      transition: color .25s;
+    }
+    .service-item summary::-webkit-details-marker { display: none; }
+    .service-item summary:hover { color: var(--olive); }
+    .service-number { color: #798b6d; font-size: 12px; letter-spacing: .05em; font-weight: 600; }
+    .service-name {
+      flex: 1;
+      font-family: var(--serif);
+      font-size: clamp(24px, 2.04vw, 34px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+    .service-toggle { position: relative; flex-shrink: 0; width: 24px; height: 24px; }
+    .service-toggle::before, .service-toggle::after {
+      position: absolute;
+      content: "";
+      inset: calc(50% - .75px) 3px auto;
+      height: 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: transform .35s var(--ease);
+    }
+    .service-toggle::after { transform: rotate(90deg); }
+    .service-item[open] .service-toggle::after { transform: rotate(0); }
+    .service-content { padding: 0 26px 23px 34px; }
+    .service-item[open] .service-content { animation: dropdownIn .3s var(--ease); }
+    .service-content p { font-size: 15px; color: #566856; line-height: 1.75; }
+    .service-content .text-link { font-size: 13px; margin-top: 14px; padding-bottom: 3px; gap: 9px; }
+    .service-content .icon { width: 16px; height: 16px; }
+
+    .about { padding-block: clamp(85px, 8vw, 140px); }
+    .about-layout { grid-template-columns: .92fr 1.08fr; }
+    .about .section-copy { max-width: 535px; }
+    .about .body-copy + .body-copy { margin-top: 15px; }
+    .about .btn { margin-top: 31px; }
+    .about-visual { position: relative; }
+    .about-visual .photo-frame { aspect-ratio: 1.12; }
+    .about-visual img { object-position: 50% 55%; }
+    .seal {
+      position: absolute;
+      right: -29px;
+      bottom: 32px;
+      width: clamp(115px, 10.8vw, 165px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: 0 5px 25px #102d2014;
+      color: var(--ink);
+    }
+    .seal-ring { transform-origin: 64px 64px; animation: rotateSeal 55s linear infinite; }
+    .seal-text { font: 600 9.2px var(--sans); fill: currentColor; letter-spacing: 1.8px; }
+    .seal-mark { stroke: var(--olive); stroke-width: 1.65; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes rotateSeal { to { transform: rotate(360deg); } }
+
+    /* Photography */
+    .gallery .wrap { border-top: 1px solid var(--line); padding-top: clamp(52px, 5vw, 85px); }
+    .gallery { padding-bottom: clamp(84px, 7.5vw, 124px); }
+    .gallery .circle-btn { border-color: #a6b5a3; }
+    .gallery-rail {
+      --gallery-gap: clamp(15px, 1.6vw, 26px);
+      display: flex;
+      align-items: stretch;
+      gap: var(--gallery-gap);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: var(--radius);
+    }
+    .gallery-rail::-webkit-scrollbar { display: none; }
+    .gallery-tile {
+      flex: 0 0 calc((100% - 2 * var(--gallery-gap)) / 3);
+      aspect-ratio: 1.24;
+      position: relative;
+      overflow: hidden;
+      background: #a9b69e;
+      border-radius: var(--radius);
+      scroll-snap-align: start;
+    }
+    .gallery-tile:focus-visible { outline-offset: -5px; }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .gallery-tile:hover img { transform: scale(1.06); }
+    .gallery-expand {
+      position: absolute;
+      bottom: 19px;
+      right: 19px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--paper);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s var(--ease);
+    }
+    .gallery-expand .icon { width: 18px; height: 18px; }
+    .gallery-tile:hover .gallery-expand, .gallery-tile:focus-visible .gallery-expand { opacity: 1; transform: translateY(0); }
+
+    /* Inquiry */
+    .inquiry {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding-block: clamp(75px, 7vw, 125px);
+      color: var(--cream);
+      background: #112f20;
+    }
+    .inquiry-background {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: .31;
+    }
+    .inquiry::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(10,43,27,.79), rgba(11,42,25,.35) 62%, rgba(6,27,17,.46));
+    }
+    .inquiry-layout {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      align-items: center;
+      gap: clamp(50px, 7.5vw, 135px);
+    }
+    .inquiry .eyebrow, .inquiry .section-title em { color: var(--accent); }
+    .inquiry .section-title { font-size: clamp(56px, 5.1vw, 84px); line-height: 1.01; }
+    .inquiry .body-copy { max-width: 435px; color: rgba(249,250,241,.78); }
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 33px;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .email-link:hover { color: var(--accent); }
+    .email-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.37);
+      display: grid;
+      place-items: center;
+    }
+    .email-icon .icon { width: 20px; height: 20px; }
+    .form-card {
+      min-width: 0;
+      padding: clamp(31px, 3.3vw, 56px);
+      color: var(--ink);
+      background: var(--paper-light);
+      border-radius: 24px;
+      box-shadow: 0 20px 70px rgba(5,26,14,.12);
+    }
+    .form-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 3vw, 49px);
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -.04em;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 17px;
+      margin-top: 26px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field > label { font-size: 13px; line-height: 1.4; font-weight: 600; }
+    .required { color: var(--olive); }
+    .form-field input, .form-field select, .form-field textarea, .copy-preview {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid #d6ded1;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field input, .form-field select { height: 49px; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #899386; opacity: 1; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus, .copy-preview:focus {
+      border-color: #789666;
+      box-shadow: 0 0 0 3px rgba(100,137,74,.12);
+    }
+    .form-field textarea { min-height: 102px; resize: vertical; }
+    .select-wrap { position: relative; }
+    .select-wrap select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .select-wrap select:invalid { color: #899386; }
+    .select-wrap option, .select-wrap optgroup { color: var(--ink); }
+    .select-wrap > .icon {
+      pointer-events: none;
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+    }
+    .form-submit { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+    .form-submit .btn { min-height: 51px; padding-inline: 25px; font-size: 14px; }
+    .form-note { font-size: 12px; line-height: 1.55; color: #738070; }
+    .selected-plant {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      margin-top: 16px;
+      border-radius: 30px;
+      background: var(--sage);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .selected-plant .icon { width: 17px; height: 17px; }
+    .selected-plant button { padding: 2px; }
+    .form-result { padding-block: 15px; }
+    .result-icon {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin-bottom: 23px;
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--sage);
+    }
+    .result-icon .icon { width: 32px; height: 32px; }
+    .form-result p { margin-top: 16px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .form-result strong { overflow-wrap: anywhere; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 25px; }
+    .result-actions .btn { min-height: 47px; padding-inline: 20px; font-size: 14px; gap: 10px; }
+    .result-links { display: flex; gap: 23px; align-items: center; flex-wrap: wrap; }
+    .result-links .text-link { font-size: 13px; }
+    .copy-preview { min-height: 160px; margin-bottom: 20px; resize: vertical; }
+
+    /* Footer */
+    .footer { background: #0b2419; color: var(--cream); }
+    .footer-main {
+      padding: 42px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 44px); }
+    .footer-links a, .back-top { font-size: 14px; color: #dce4d6; transition: color .25s; }
+    .footer-links a:hover, .back-top:hover { color: var(--accent); }
+    .back-top { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .back-top .icon { width: 18px; height: 18px; transform: rotate(-90deg); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 0 25px;
+      font-size: 12px;
+      color: rgba(244,249,236,.59);
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+    .footer-bottom a:hover { color: var(--cream); }
+
+    /* Plant browser */
+    dialog {
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: var(--paper-light);
+      border-radius: 23px;
+    }
+    dialog::backdrop {
+      background: rgba(4,23,12,.69);
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+    dialog[open] { animation: dialogIn .32s var(--ease) both; }
+    @keyframes dialogIn {
+      from { transform: translateY(14px) scale(.985); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .catalog {
+      width: min(720px, calc(100% - 36px));
+      max-width: none;
+      max-height: min(90vh, 830px);
+      max-height: min(90dvh, 830px);
+      overflow: hidden;
+      box-shadow: 0 30px 110px #05190e55;
+    }
+    .catalog[open] { display: flex; flex-direction: column; }
+    .catalog-banner {
+      position: relative;
+      isolation: isolate;
+      min-height: 137px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      gap: 7px;
+      padding: 30px 34px 24px;
+      overflow: hidden;
+      color: var(--cream);
+      background: var(--ink);
+    }
+    .catalog-banner > img, .catalog-banner::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .catalog-banner > img { z-index: -2; object-fit: cover; object-position: 50% 52%; }
+    .catalog-banner::before {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg,rgba(6,36,21,.88),rgba(4,26,15,.35)), linear-gradient(0deg,#0a2a1955,transparent);
+    }
+    .catalog-banner .eyebrow { font-size: 10px; color: var(--accent); }
+    .catalog-banner h2 {
+      font: 600 46px/1 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .dialog-close {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      z-index: 2;
+      top: 17px;
+      right: 17px;
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink);
+      transition: background .25s, transform .25s;
+    }
+    .dialog-close:hover { background: var(--accent); transform: rotate(7deg); }
+    .dialog-close .icon { width: 21px; height: 21px; }
+    .catalog-tools { flex-shrink: 0; padding: 23px 32px 17px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0 15px;
+      border: 1px solid #d4dfcf;
+      border-radius: 12px;
+      background: white;
+    }
+    .search-box:focus-within { border-color: var(--olive); box-shadow: 0 0 0 3px #7a98631c; }
+    .search-box .icon { width: 19px; height: 19px; color: #6f8366; }
+    .search-box input { width: 100%; height: 45px; outline: none; border: none; background: transparent; font-size: 15px; }
+    .filter-list { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border: 1px solid #d6dfd1;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .filter-btn:hover { background: var(--sage); }
+    .filter-btn[aria-pressed="true"] { color: white; border-color: var(--ink); background: var(--ink); }
+    .catalog-list {
+      padding: 0 32px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 80px;
+      overscroll-behavior-y: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #b5c3ae transparent;
+    }
+    .plant-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 16px 0;
+      border-top: 1px solid #e0e6db;
+    }
+    .plant-icon {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
+      color: #597845;
+      background: var(--sage);
+    }
+    .plant-icon .icon { width: 22px; height: 22px; stroke-width: 1.45; }
+    .plant-row-copy { flex: 1; min-width: 0; }
+    .plant-row h3 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .plant-row p { font-size: 13px; line-height: 1.5; margin-top: 3px; color: var(--muted); }
+    .plant-request { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .plant-request:hover { color: var(--olive); }
+    .plant-request .icon { width: 16px; height: 16px; }
+    .catalog-empty { text-align: center; font-size: 15px; color: var(--muted); padding: 35px 10px; }
+    .catalog-footer {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 13px;
+      padding: 17px 20px;
+      background: var(--sage);
+    }
+    .catalog-footer a { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-left: 5px; }
+
+    /* Photo viewer */
+    .viewer {
+      width: min(1050px, calc(100% - 42px));
+      max-width: none;
+      max-height: 93vh;
+      max-height: 93dvh;
+      overflow: hidden;
+      background: #0d2319;
+      color: var(--cream);
+    }
+    .viewer-stage { position: relative; display: grid; place-items: center; background: #081a12; }
+    .viewer-stage img { width: 100%; height: min(72vh, 730px); height: min(72dvh, 730px); object-fit: contain; }
+    .viewer-bottom { padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .viewer-bottom h2 { font: 500 28px/1.2 var(--serif); letter-spacing: -.02em; }
+    .viewer-bottom .circle-btn { width: 40px; height: 40px; }
+    .viewer-bottom .icon { width: 19px; height: 19px; }
+
+    @media (max-width: 1150px) {
+      :root { --edge: 5.4vw; }
+      .header-bar { gap: 22px; }
+      .nav-list { gap: 27px; }
+      .brand-name { font-size: 22px; }
+      .brand-mark { width: 43px; height: 49px; }
+      .header-inquiry { padding-inline: 19px; }
+      .hero-description { max-width: 480px; }
+      .split { gap: 6.1vw; }
+      .services-visual { min-height: 500px; }
+      .inquiry-layout { gap: 5vw; grid-template-columns: .8fr 1.2fr; }
+      .form-card { padding: 31px; }
+      .footer-links { gap: 22px; }
+    }
+    @media (max-width: 960px) {
+      :root { --header-height: 80px; --edge: 5.8vw; }
+      .site-header.solid .header-bar { height: 72px; }
+      .menu-toggle { display: flex; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        padding: 10px var(--edge) 24px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 25px 35px rgba(4,30,15,.09);
+      }
+      .menu-open .main-nav { display: block; animation: dropdownIn .25s var(--ease) both; }
+      .nav-list { display: block; }
+      .nav-list > li { border-bottom: 1px solid #dce4d6; }
+      .nav-list > li:last-child { border: 0; }
+      .nav-link { display: flex; justify-content: space-between; width: 100%; padding: 16px 0; font-size: 17px; }
+      .nav-link[aria-current="page"] { color: var(--olive); }
+      .nav-link::after { display: none; }
+      .nav-link .chevron { width: 20px; height: 20px; }
+      .plant-dropdown { position: static; box-shadow: none; width: 100%; background: #edf1e7; margin-bottom: 13px; }
+      .hero { min-height: clamp(625px, 75svh, 790px); }
+      .hero-title { font-size: clamp(72px, 9.8vw, 88px); }
+      .hero-content { padding-top: 125px; padding-bottom: 100px; }
+      .hero-description { max-width: 455px; }
+      .hero-shading {
+        background: linear-gradient(180deg, rgba(3,21,10,.55), transparent 35%, rgba(2,19,9,.24)),
+        linear-gradient(90deg, rgba(5,29,18,.84), rgba(5,29,18,.65) 45%, rgba(5,29,18,.15));
+      }
+      .collection-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+      .collection-card { aspect-ratio: 1.05; }
+      .card-name { font-size: clamp(28px, 3.7vw, 37px); }
+      .card-bottom { inset: auto 23px 24px; }
+      .card-arrow { width: 40px; }
+      .split { gap: 5vw; }
+      .section-title { font-size: clamp(44px, 5.8vw, 54px); }
+      .service-item summary { gap: 12px; }
+      .service-name { font-size: 24px; }
+      .service-content { padding-left: 28px; padding-right: 6px; }
+      .service-content p { font-size: 14px; }
+      .services-visual { aspect-ratio: .8; }
+      .about-visual .photo-frame { aspect-ratio: .82; }
+      .about-layout { grid-template-columns: 1fr 1fr; }
+      .inquiry-layout { grid-template-columns: 1fr; gap: 45px; }
+      .inquiry .section-title { font-size: 62px; }
+      .inquiry .section-title br { display: none; }
+      .inquiry .body-copy { max-width: 620px; }
+      .inquiry .section-copy { max-width: 680px; }
+      .email-link { margin-top: 22px; }
+      .form-card { padding: 40px; }
+      .footer-main { flex-wrap: wrap; }
+      .footer-links { order: 3; width: 100%; }
+    }
+    @media (max-width: 740px) {
+      :root { --header-height: 75px; --edge: 6vw; --radius: 15px; }
+      html { scroll-padding-top: 68px; }
+      .header-bar { gap: 12px; }
+      .site-header.solid .header-bar { height: 68px; }
+      .brand { gap: 8px; }
+      .brand-name { font-size: 21px; }
+      .brand-sub { font-size: 9px; gap: 7px; letter-spacing: .36em; }
+      .brand-mark { width: 39px; height: 44px; }
+      .header-actions { gap: 12px; }
+      .header-inquiry { font-size: 13px; gap: 10px; min-height: 42px; padding-inline: 17px; }
+      .header-inquiry .icon { width: 16px; height: 16px; }
+      .hero { min-height: clamp(610px, 82svh, 750px); }
+      .hero-content { padding-top: 120px; padding-bottom: 140px; }
+      .hero-photo { object-position: 66% center; }
+      .hero-title { font-size: clamp(52px, 11.45vw, 80px); margin-top: 18px; margin-bottom: 22px; line-height: .98; }
+      .hero-description { max-width: 425px; font-size: 16px; }
+      .eyebrow { font-size: 10px; letter-spacing: .16em; gap: 10px; }
+      .eyebrow .sprig { width: 34px; height: 23px; }
+      .hero-shading {
+        background:
+          linear-gradient(180deg, rgba(2,21,11,.58), rgba(5,25,14,.21) 27%,rgba(2,21,11,.24) 61%,rgba(2,19,10,.59) 100%),
+          linear-gradient(90deg,rgba(3,26,14,.77),rgba(4,27,13,.47) 62%,rgba(5,27,15,.16));
+      }
+      .hero-actions { margin-top: 28px; gap: 13px; }
+      .hero-actions .btn { min-height: 52px; padding-inline: 23px; font-size: 14px; gap: 14px; }
+      .hero-controls { justify-content: flex-start; bottom: 38px; }
+      .hero-pager { gap: 21px; }
+      .slide-count { gap: 12px; font-size: 12px; }
+      .slide-meter { width: 84px; }
+      .hero-pager .circle-btn { width: 41px; height: 41px; }
+      .hero-pager .circle-btn .icon { width: 19px; height: 19px; }
+      .arrow-group { gap: 9px; }
+      .collections { padding: 44px 0 68px; }
+      .section-heading { gap: 13px; margin-bottom: 24px; }
+      .section-title { font-size: clamp(39px, 7.3vw, 53px); }
+      .collections .text-link { margin-top: 5px; font-size: 13px; gap: 8px; padding-bottom: 4px; }
+      .collection-grid { gap: 15px; }
+      .collection-card { aspect-ratio: .83; }
+      .card-bottom { inset: auto 16px 19px; }
+      .card-name { font-size: clamp(24px, 4vw, 30px); }
+      .card-arrow { width: 33px; }
+      .card-arrow .icon { width: 17px; height: 17px; }
+      .services, .about, .inquiry { padding-block: 66px; }
+      .split { grid-template-columns: 1fr; gap: 36px; }
+      .services-visual { min-height: 0; aspect-ratio: 1.3; grid-row: 2; }
+      .photo-frame { border-radius: 18px; }
+      .section-copy .section-title { margin-top: 12px; margin-bottom: 18px; }
+      .body-copy { font-size: 15px; line-height: 1.75; }
+      .service-list { margin-top: 24px; }
+      .service-item summary { padding-block: 18px; }
+      .service-name { font-size: 26px; }
+      .about .section-copy { max-width: none; }
+      .about-visual .photo-frame { aspect-ratio: 1.18; }
+      .about .btn { margin-top: 24px; }
+      .seal { width: 115px; right: -12px; bottom: 19px; }
+      .gallery { padding-bottom: 65px; }
+      .gallery .wrap { padding-top: 47px; }
+      .gallery .circle-btn { width: 38px; height: 38px; }
+      .gallery .circle-btn .icon { width: 18px; height: 18px; }
+      .gallery-tile { flex-basis: calc((100% - var(--gallery-gap)) / 1.75); aspect-ratio: .88; }
+      .gallery-expand { opacity: 1; transform: none; width: 35px; height: 35px; right: 14px; bottom: 14px; background: #f8f8f1e0; }
+      .gallery-expand .icon { width: 16px; height: 16px; }
+      .inquiry-layout { gap: 34px; }
+      .inquiry .section-title { font-size: clamp(49px, 9vw, 64px); }
+      .inquiry .section-title br { display: initial; }
+      .form-card { padding: 29px; border-radius: 19px; }
+      .form-field input, .form-field select, .form-field textarea { font-size: 16px; }
+      .form-title { font-size: 38px; }
+      .footer-main { padding-block: 34px; }
+      .footer-links { flex-wrap: wrap; gap: 15px 28px; }
+      .footer-bottom { flex-wrap: wrap; }
+      .catalog-banner { min-height: 125px; padding: 23px 24px; }
+      .catalog-banner h2 { font-size: 40px; }
+      .catalog-tools { padding: 19px 23px 15px; }
+      .catalog-list { padding-inline: 23px; }
+      .filter-list { gap: 6px; }
+      .filter-btn { font-size: 12px; padding: 8px 12px; }
+      .search-box input { font-size: 16px; }
+    }
+    @media (max-width: 545px) {
+      :root { --edge: 5.65vw; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 35px; height: 40px; }
+      .brand-name { font-size: 19px; }
+      .brand-type { gap: 5px; }
+      .brand-sub { font-size: 8px; letter-spacing: .37em; }
+      .header-actions { gap: 9px; }
+      .header-inquiry { padding-inline: 14px; min-height: 39px; font-size: 12px; gap: 7px; }
+      .menu-toggle { width: 30px; }
+      .menu-toggle span { width: 23px; }
+      .hero { min-height: clamp(605px, 81svh, 735px); }
+      .hero-content { padding-top: 115px; padding-bottom: 142px; }
+      .hero-title { font-size: 13.55vw; line-height: 1.005; letter-spacing: -.05em; margin-bottom: 21px; }
+      .hero-title em { letter-spacing: -.054em; }
+      .hero-description { font-size: 15px; line-height: 1.68; max-width: 380px; }
+      .hero .eyebrow { font-size: 9.5px; letter-spacing: .145em; gap: 9px; }
+      .hero .eyebrow .sprig { width: 31px; height: 21px; }
+      .hero-actions .btn { min-height: 49px; padding-inline: 20px; gap: 12px; font-size: 13.5px; }
+      .hero-actions .icon { width: 18px; height: 18px; }
+      .hero-controls { bottom: 35px; }
+      .hero-pager { width: 100%; justify-content: space-between; }
+      .hero-pager .circle-btn { width: 40px; height: 40px; }
+      .section-title { font-size: clamp(37px, 9.8vw, 49px); }
+      .collection-title .hide-small, .collections .text-link .hide-small { display: none; }
+      .collections .section-heading { gap: 10px; }
+      .collections .text-link { font-size: 12px; gap: 5px; }
+      .collections .text-link .icon { width: 16px; height: 16px; }
+      .collection-grid { gap: 13px; }
+      .collection-card { aspect-ratio: .77; border-radius: 13px; }
+      .card-bottom { position: static; }
+      .card-name { position: absolute; left: 14px; right: 10px; bottom: 17px; font-size: clamp(23px, 5.8vw, 29px); }
+      .card-arrow {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        width: 30px;
+        border-color: rgba(255,255,255,.75);
+        background: rgba(12,43,26,.22);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+      }
+      .card-arrow .icon { width: 16px; height: 16px; }
+      .service-name { font-size: 23px; }
+      .service-item summary { gap: 10px; }
+      .service-content { padding-left: 25px; }
+      .service-toggle { width: 21px; }
+      .about .btn { font-size: 14px; min-height: 50px; padding-inline: 23px; }
+      .gallery .section-heading { gap: 10px; }
+      .gallery .section-title { font-size: clamp(34px, 9.2vw, 47px); }
+      .gallery .circle-btn { width: 35px; height: 35px; }
+      .gallery .arrow-group { gap: 7px; }
+      .gallery-tile { flex-basis: 75%; aspect-ratio: 1.02; }
+      .email-link { font-size: 14px; gap: 12px; }
+      .email-icon { width: 40px; height: 40px; }
+      .inquiry .section-title { font-size: clamp(45px, 11vw, 60px); }
+      .form-card { padding: 25px 20px; }
+      .form-title { font-size: 34px; }
+      .form-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 21px; }
+      .form-field { gap: 6px; }
+      .form-submit { flex-direction: column; gap: 11px; margin-top: 20px; }
+      .form-submit .btn { width: 100%; }
+      .footer-main { gap: 25px 14px; }
+      .footer-links { gap: 12px 21px; }
+      .footer-links a, .back-top { font-size: 13px; }
+      .back-top { gap: 7px; }
+      .footer-bottom { display: grid; gap: 7px; }
+      .catalog { width: calc(100% - 20px); max-height: 94dvh; border-radius: 18px; }
+      .catalog-banner { min-height: 114px; padding: 21px 18px; }
+      .catalog-banner h2 { font-size: 37px; }
+      .catalog-banner .eyebrow { font-size: 9px; }
+      .dialog-close { width: 35px; height: 35px; top: 13px; right: 13px; }
+      .dialog-close .icon { width: 19px; height: 19px; }
+      .catalog-tools { padding: 15px 15px 13px; }
+      .filter-list { gap: 5px; margin-top: 12px; }
+      .filter-btn { font-size: 11px; padding: 7px 9px; }
+      .catalog-list { padding-inline: 17px; }
+      .plant-row { gap: 10px; padding-block: 14px; }
+      .plant-icon { width: 34px; height: 34px; }
+      .plant-icon .icon { width: 18px; height: 18px; }
+      .plant-row h3 { font-size: 14px; }
+      .plant-row p { font-size: 12px; }
+      .plant-request { font-size: 12px; gap: 3px; }
+      .plant-request .icon { width: 14px; height: 14px; }
+      .catalog-footer { font-size: 12px; padding: 14px 10px; }
+      .viewer { width: calc(100% - 20px); border-radius: 16px; }
+      .viewer-stage img { height: 65dvh; }
+      .viewer-bottom { padding: 14px 16px; gap: 10px; }
+      .viewer-bottom h2 { font-size: 24px; }
+      .viewer-bottom .circle-btn { width: 35px; height: 35px; }
+    }
+    @media (max-width: 385px) {
+      .inquiry-now-extra { display: none; }
+      .hero .eyebrow { font-size: 9px; letter-spacing: .12em; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .btn { font-size: 13px; padding-inline: 17px; gap: 9px; }
+      .hero-description { font-size: 14.5px; }
+      .section-title { font-size: 34px; }
+      .card-name { font-size: 22px; left: 12px; }
+      .brand-name { font-size: 18px; }
+      .brand-mark { width: 32px; }
+      .brand-sub { font-size: 8px; }
+      .gallery .section-title { font-size: 32px; }
+      .gallery .circle-btn { width: 32px; height: 32px; }
+      .plant-icon { display: none; }
+      .filter-btn { padding-inline: 8px; }
+      .form-card { padding-inline: 17px; }
+    }
+    @media (max-width: 340px) {
+      .header-inquiry { font-size: 11px; padding-inline: 12px; }
+      .header-inquiry .icon { display: none; }
+      .header-actions { gap: 7px; }
+      .hero-actions .btn { padding-inline: 14px; }
+      .hero .eyebrow { letter-spacing: .09em; }
+      .hero .eyebrow .sprig { width: 26px; }
+      .collection-title { font-size: 31px; }
+      .collections .text-link { font-size: 11px; }
+      .footer-main .brand { transform: scale(.92); transform-origin: left; }
+    }
+    @media (max-height: 560px) and (orientation: landscape) {
+      .hero { min-height: 590px; }
+      .hero-content { padding-top: 115px; padding-bottom: 110px; }
+      .hero-title { font-size: 70px; }
+      .catalog-banner { min-height: 78px; padding: 15px 23px; }
+      .catalog-banner .eyebrow { display: none; }
+      .catalog-banner h2 { font-size: 35px; }
+      .catalog-tools { padding-block: 11px; }
+      .filter-list { margin-top: 8px; }
+      .catalog-footer { padding-block: 10px; }
+      .viewer-stage img { height: 66dvh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 54 57">
+        <path d="M27 54V18"/>
+        <path d="M27 32C13.5 23.5 21 10 27 3C33 10 40.5 23.5 27 32Z"/>
+        <path d="M26.8 46C10.5 46 5.5 34 3 17.5C18.5 19.5 26.8 30.5 26.8 46Z"/>
+        <path d="M27.2 46C43.5 46 48.5 34 51 17.5C35.5 19.5 27.2 30.5 27.2 46Z"/>
+        <path d="M27 48C24 39 18 32.5 11.7 26.5M27 48C30 39 36 32.5 42.3 26.5"/>
+        <path d="M27 52C17 52 9.5 48.5 5 42.5M27 52C37 52 44.5 48.5 49 42.5"/>
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 43 26">
+        <path d="M1.5 22.2C12.5 20.7 25.8 14.5 36 5.7"/>
+        <path d="M11.2 19.4C5.9 18.1 3.3 13.4 3.8 7.2C9.8 9.8 12.4 13.3 11.2 19.4Z"/>
+        <path d="M20.7 15.7C16.3 12.8 15.7 7.2 18.5 2.5C22.6 6.4 23.6 10.9 20.7 15.7Z"/>
+        <path d="M27.5 11.6C27.8 5.9 34.1 2.6 41.1 2.9C38.3 8.8 33.3 11.4 27.5 11.6Z"/>
+        <path d="M15.2 18.2C20.7 17.7 26 19 29.3 23.8C23.1 24.9 17.5 22.5 15.2 18.2Z"/>
+        <path d="M24.8 13.5C30 11.5 35.8 12.8 39.7 16.2C34.5 18.2 28.3 17.2 24.8 13.5Z"/>
+      </symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24">
+        <path d="M3.5 12H20.5M13.5 5L20.5 12L13.5 19"/>
+      </symbol>
+      <symbol id="arrow-diagonal" viewBox="0 0 24 24">
+        <path d="M5 19L19 5M6.5 5H19V17.5"/>
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="M5.5 8.5L12 15L18.5 8.5"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5"/>
+      </symbol>
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M5 17.5C1 12 4 5 12.5 4.5C17.3 4.2 20.2 2.5 21 2C21 15 16.5 20.8 9 20C7.5 19.8 6.1 18.9 5 17.5Z"/>
+        <path d="M3 22C6.6 15.2 11.7 11.2 16 8.5"/>
+      </symbol>
+      <symbol id="plant" viewBox="0 0 24 24">
+        <path d="M12 21V11M4.5 21H19.5M12 15C6.7 15 3.2 12.1 3 6.5C8.7 6.7 12 9.8 12 15ZM12 11C12 5.9 15 3.1 21 3C20.8 8.3 17.7 11 12 11Z"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M9 9C5 1 19 1 15 9C23 5 23 19 15 15C19 23 5 23 9 15C1 19 1 5 9 9Z"/>
+      </symbol>
+      <symbol id="tree" viewBox="0 0 24 24">
+        <path d="M12 22V12M12 17L8.5 13.5M12 15L15 12M5.5 21.5H18.5"/>
+        <path d="M8 18H6.5A4.5 4.5 0 0 1 5 9.3A6.5 6.5 0 0 1 18 8.8A4.7 4.7 0 0 1 17.5 18H16"/>
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+        <path d="M3.5 6.5L12 13L20.5 6.5"/>
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.8"/>
+        <path d="M16 16L21 21"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M8 3H3V8M16 3H21V8M8 21H3V16M16 21H21V16"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="M4 12.5L9.5 18L20 6.5"/>
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M16 5V4A1 1 0 0 0 15 3H5A2 2 0 0 0 3 5V15A1 1 0 0 0 4 16H5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="#home" aria-label="Kushwaha Nursery home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+        <span class="brand-type">
+          <span class="brand-name">Kushwaha</span>
+          <span class="brand-sub">Nursery</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home" data-nav="home" aria-current="page">Home</a></li>
+          <li class="nav-plant-group" id="nav-plant-group">
+            <button class="nav-link" id="plants-toggle" type="button" data-nav="plants" aria-expanded="false" aria-controls="plant-dropdown">
+              Plants
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+            <div class="plant-dropdown" id="plant-dropdown" hidden>
+              <a class="dropdown-overview" href="#plants">
+                Plant Collection
+                <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+              </a>
+              <div class="dropdown-rule"></div>
+              <button type="button" data-catalog="indoor">
+                <svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>Indoor Plants
+              </button>
+              <button type="button" data-catalog="outdoor">
+                <svg class="icon" aria-hidden="true"><use href="#plant"/></svg>Outdoor Plants
+              </button>
+              <button type="button" data-catalog="flowering">
+                <svg class="icon" aria-hidden="true"><use href="#flower"/></svg>Flowering Plants
+              </button>
+              <button type="button" data-catalog="plantations">
+                <svg class="icon" aria-hidden="true"><use href="#tree"/></svg>Plantations
+              </button>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#services" data-nav="services">Services</a></li>
+          <li><a class="nav-link" href="#about" data-nav="about">About Us</a></li>
+          <li><a class="nav-link" href="#gallery" data-nav="gallery">Gallery</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-cream header-inquiry" href="#inquiry" aria-label="Inquire now">
+          <span>Inquire<span class="inquiry-now-extra"> Now</span></span>
+          <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="nav-shade" class="nav-shade" hidden></div>
+
+  <main id="main">
+    <section class="hero" id="home" aria-label="Welcome to Kushwaha Nursery" aria-roledescription="carousel">
+      <div class="hero-photos" aria-hidden="true">
+        <img class="hero-photo active" src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&amp;fit=crop&amp;w=2340&amp;q=87" srcset="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&amp;fit=crop&amp;w=1100&amp;q=85 1100w, https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&amp;fit=crop&amp;w=1720&amp;q=86 1720w, https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&amp;fit=crop&amp;w=2340&amp;q=87 2340w" sizes="100vw" data-backup="1407305" fetchpriority="high" alt="">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" data-backup="1084199" alt="" fetchpriority="low">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1496062031456-07e477fa9f31?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" data-backup="56866" alt="" fetchpriority="low">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" data-backup="1456854" alt="" fetchpriority="low">
+      </div>
+      <div class="hero-shading"></div>
+
+      <div class="wrap hero-content">
+        <div class="hero-copy" id="hero-copy">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="eyebrow">
+              <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+              <span id="hero-eyebrow">Welcome to Kushwaha Nursery</span>
+            </p>
+            <h1 class="hero-title" id="hero-title">
+              <span id="hero-line-one">Nature’s beauty,</span>
+              <em id="hero-line-two">grown with care.</em>
+            </h1>
+            <p class="hero-description" id="hero-description">Discover lush indoor and outdoor plants, vibrant flowers, and expert plantation services for every space.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-accent" id="hero-primary" href="#plants">
+              <span id="hero-primary-text">Explore Plants</span>
+              <svg class="icon arrow-right" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </a>
+            <a class="btn btn-outline" id="hero-secondary" href="#services">Our Services</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap hero-controls">
+        <div class="hero-pager">
+          <div class="slide-count" aria-hidden="true">
+            <span id="slide-index">01</span>
+            <span class="slide-meter"><span class="slide-meter-fill" id="slide-meter-fill"></span></span>
+            <span class="total">04</span>
+          </div>
+          <div class="arrow-group">
+            <button class="circle-btn light" id="hero-prev" type="button" aria-label="Previous slide">
+              <svg class="icon arrow-left" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </button>
+            <button class="circle-btn light" id="hero-next" type="button" aria-label="Next slide">
+              <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" id="plants" aria-labelledby="collection-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 class="section-title collection-title" id="collection-heading"><span class="hide-small">Our </span>Plant <em>Collection</em></h2>
+          <button class="text-link" type="button" data-catalog="all">
+            <span>View All<span class="hide-small"> Plants</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+          </button>
+        </div>
+
+        <div class="collection-grid">
+          <button type="button" class="collection-card" data-catalog="indoor" aria-label="Explore indoor plants">
+            <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&amp;fit=crop&amp;w=830&amp;q=84" data-backup="1084199" loading="lazy" alt="">
+            <span class="card-bottom">
+              <span class="card-name">Indoor Plants</span>
+              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="collection-card" data-catalog="outdoor" aria-label="Explore outdoor plants">
+            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&amp;fit=crop&amp;w=830&amp;q=84" data-backup="1456854" loading="lazy" alt="">
+            <span class="card-bottom">
+              <span class="card-name">Outdoor Plants</span>
+              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="collection-card" data-catalog="flowering" aria-label="Explore flowering plants">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=830&amp;q=85" data-backup="56866" loading="lazy" alt="">
+            <span class="card-bottom">
+              <span class="card-name">Flowering Plants</span>
+              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="collection-card" data-catalog="plantations" aria-label="Explore trees and plantation saplings">
+            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&amp;fit=crop&amp;w=830&amp;q=85" data-backup="1072824" loading="lazy" alt="">
+            <span class="card-bottom">
+              <span class="card-name">Plantations</span>
+              <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-heading">
+      <div class="wrap split">
+        <figure class="photo-frame services-visual">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=1250&amp;q=85" data-backup="1301856" loading="lazy" alt="Gardening and planting at the nursery">
+        </figure>
+        <div class="section-copy">
+          <p class="eyebrow">
+            <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+            What we do
+          </p>
+          <h2 class="section-title" id="services-heading">Our Nursery <em>Services</em></h2>
+          <p class="body-copy">From a single planter to a complete landscape, we help you create a green space that will flourish.</p>
+          <div class="service-list">
+            <details class="service-item" open>
+              <summary>
+                <span class="service-number">01</span>
+                <span class="service-name">Garden Design &amp; Landscaping</span>
+                <span class="service-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="service-content">
+                <p>Thoughtful layouts, plant selection and installation for home gardens, courtyards, lawns and commercial spaces.</p>
+                <a href="#inquiry" class="text-link" data-interest="landscaping">Inquire about landscaping<svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></a>
+              </div>
+            </details>
+            <details class="service-item">
+              <summary>
+                <span class="service-number">02</span>
+                <span class="service-name">Indoor &amp; Terrace Gardens</span>
+                <span class="service-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="service-content">
+                <p>Turn a balcony, rooftop or indoor corner into a welcoming garden with plants and planters suited to the available space and sunlight.</p>
+                <a href="#inquiry" class="text-link" data-interest="terrace">Plan a small garden<svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></a>
+              </div>
+            </details>
+            <details class="service-item">
+              <summary>
+                <span class="service-number">03</span>
+                <span class="service-name">Tree &amp; Bulk Plantations</span>
+                <span class="service-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="service-content">
+                <p>Plant selection, sapling supply and on-site planting for orchards, residential communities, institutions and larger green projects.</p>
+                <a href="#inquiry" class="text-link" data-interest="plantation-service">Discuss a plantation project<svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></a>
+              </div>
+            </details>
+            <details class="service-item">
+              <summary>
+                <span class="service-number">04</span>
+                <span class="service-name">Garden Care &amp; Maintenance</span>
+                <span class="service-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="service-content">
+                <p>Keep your garden looking its best with seasonal planting, repotting, pruning and practical guidance on everyday plant care.</p>
+                <a href="#inquiry" class="text-link" data-interest="maintenance">Ask about garden care<svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg></a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="wrap split about-layout">
+        <div class="section-copy">
+          <p class="eyebrow">
+            <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+            About Kushwaha Nursery
+          </p>
+          <h2 class="section-title" id="about-heading">Rooted in care.<br><em>Growing together.</em></h2>
+          <p class="body-copy">At Kushwaha Nursery, we believe there’s room for nature in every home. We bring together indoor foliage, flowering favourites, outdoor plants and tree saplings for spaces of all sizes.</p>
+          <p class="body-copy">Whether you’re choosing your first plant or planning a garden from the ground up, we’ll help you find the right greenery for your light, soil and lifestyle.</p>
+          <a class="btn btn-dark" href="#inquiry">
+            Talk to Our Team
+            <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+          </a>
+        </div>
+        <div class="about-visual">
+          <figure class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&amp;fit=crop&amp;w=1350&amp;q=85" data-backup="1084188" loading="lazy" alt="Rows of healthy green plants growing in a nursery">
+          </figure>
+          <svg class="seal" viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <path id="seal-circle" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/>
+            </defs>
+            <circle cx="64" cy="64" r="60" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width=".8"/>
+            <circle cx="64" cy="64" r="37" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width=".8"/>
+            <g class="seal-ring">
+              <text class="seal-text"><textPath href="#seal-circle" textLength="299" lengthAdjust="spacing">KUSHWAHA NURSERY • GROWN WITH CARE • </textPath></text>
+            </g>
+            <use class="seal-mark" href="#brand-mark" x="40" y="38" width="48" height="51"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 class="section-title" id="gallery-heading">Nursery <em>Gallery</em></h2>
+          <div class="arrow-group">
+            <button class="circle-btn" id="gallery-prev" type="button" aria-label="Previous gallery images" disabled>
+              <svg class="icon arrow-left" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </button>
+            <button class="circle-btn" id="gallery-next" type="button" aria-label="Next gallery images">
+              <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-rail" id="gallery-rail" aria-label="Nursery photographs">
+          <button type="button" class="gallery-tile" data-caption="Potted favourites" aria-label="Enlarge photograph of potted plants">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="1084199" loading="lazy" alt="A collection of small potted plants">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <button type="button" class="gallery-tile" data-caption="A garden in bloom" aria-label="Enlarge flower photograph">
+            <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="56866" loading="lazy" alt="Colourful flowers in bloom">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Outdoor living" aria-label="Enlarge garden photograph">
+            <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="1456854" loading="lazy" alt="Greenery in a landscaped outdoor garden">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Fresh foliage" aria-label="Enlarge indoor plant photograph">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="305821" loading="lazy" alt="Fresh green leaves on a potted houseplant">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Growing outdoors" aria-label="Enlarge nursery garden photograph">
+            <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="1301856" loading="lazy" alt="Green plants growing in the garden">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <button type="button" class="gallery-tile" data-caption="Seasonal colour" aria-label="Enlarge seasonal flowers photograph">
+            <img src="https://images.unsplash.com/photo-1496062031456-07e477fa9f31?auto=format&amp;fit=crop&amp;w=900&amp;q=82" data-backup="56866" loading="lazy" alt="A close view of flowering plants">
+            <span class="gallery-expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry" id="inquiry" aria-labelledby="inquiry-heading">
+      <img class="inquiry-background" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&amp;fit=crop&amp;w=1900&amp;q=80" data-backup="1407305" alt="" loading="lazy">
+      <div class="wrap inquiry-layout">
+        <div class="section-copy">
+          <p class="eyebrow">
+            <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+            Get in touch
+          </p>
+          <h2 class="section-title" id="inquiry-heading">Let’s grow<br>something <em>beautiful.</em></h2>
+          <p class="body-copy">Have a plant in mind or a garden project to plan? Tell us what you’re looking for and ask our team about availability, pricing or plantation services.</p>
+          <a class="email-link" href="mailto:info@kushwahanursery.in">
+            <span class="email-icon"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></span>
+            info@kushwahanursery.in
+          </a>
+        </div>
+
+        <div class="form-card">
+          <form id="inquiry-form" action="mailto:info@kushwahanursery.in" method="post" enctype="text/plain">
+            <h3 class="form-title">Send an Inquiry</h3>
+            <div class="selected-plant" id="selected-plant" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>
+              <span id="selected-plant-name"></span>
+              <button type="button" id="remove-selected" aria-label="Remove selected plant"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="visitor-name">Your name <span class="required">*</span></label>
+                <input type="text" id="visitor-name" name="Name" autocomplete="name" placeholder="Full name" maxlength="75" required>
+              </div>
+              <div class="form-field">
+                <label for="visitor-contact">Phone or email <span class="required">*</span></label>
+                <input type="text" id="visitor-contact" name="Contact" placeholder="Your contact details" maxlength="120" required>
+              </div>
+              <div class="form-field">
+                <label for="visitor-interest">Interested in <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="visitor-interest" name="Interest" required>
+                    <option value="" selected disabled>Select an option</option>
+                    <optgroup label="Plants">
+                      <option value="indoor">Indoor plants</option>
+                      <option value="outdoor">Outdoor plants</option>
+                      <option value="flowering">Flowering plants</option>
+                      <option value="plantations">Trees &amp; saplings</option>
+                    </optgroup>
+                    <optgroup label="Services">
+                      <option value="landscaping">Garden landscaping</option>
+                      <option value="terrace">Indoor &amp; terrace gardens</option>
+                      <option value="plantation-service">Bulk plantation services</option>
+                      <option value="maintenance">Garden maintenance</option>
+                    </optgroup>
+                    <option value="general">General inquiry</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="visitor-city">City / Area</label>
+                <input type="text" id="visitor-city" name="City" autocomplete="address-level2" placeholder="Your location" maxlength="80">
+              </div>
+              <div class="form-field full">
+                <label for="visitor-message">Your message</label>
+                <textarea name="Message" id="visitor-message" rows="3" maxlength="800" placeholder="Tell us about your plants, quantities or project…"></textarea>
+              </div>
+            </div>
+            <div class="form-submit">
+              <button class="btn btn-dark" type="submit">
+                Send Inquiry
+                <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+              </button>
+              <span class="form-note">Opens your email app to send.</span>
+            </div>
+          </form>
+
+          <div class="form-result" id="inquiry-result" tabindex="-1" hidden>
+            <span class="result-icon"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+            <h3 class="form-title">Your inquiry is ready.</h3>
+            <p>Select <strong>Send</strong> in your email app to deliver your inquiry to <strong>info@kushwahanursery.in</strong>. If it didn’t open, you can reopen the email or copy your details below.</p>
+            <div class="result-actions">
+              <a class="btn btn-dark" id="open-email" href="mailto:info@kushwahanursery.in">
+                Open Email App
+                <svg class="icon arrow-diagonal" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+              </a>
+              <button class="btn btn-soft" id="copy-inquiry" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+                <span id="copy-label" aria-live="polite">Copy Details</span>
+              </button>
+            </div>
+            <textarea class="copy-preview" id="copy-preview" aria-label="Your inquiry text" readonly hidden></textarea>
+            <div class="result-links">
+              <button type="button" class="text-link" id="edit-inquiry">Edit inquiry</button>
+              <button type="button" class="text-link" id="new-inquiry">Start a new inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="brand" href="#home" aria-label="Kushwaha Nursery home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#brand-mark"/></svg>
+          <span class="brand-type">
+            <span class="brand-name">Kushwaha</span>
+            <span class="brand-sub">Nursery</span>
+          </span>
+        </a>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#plants">Plants</a>
+          <a href="#services">Services</a>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#inquiry">Contact</a>
+        </nav>
+        <a class="back-top" href="#home">
+          Back to top
+          <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Kushwaha Nursery. All rights reserved.</span>
+        <a href="mailto:info@kushwahanursery.in">info@kushwahanursery.in</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="catalog" id="catalog" aria-labelledby="catalog-heading">
+    <div class="catalog-banner">
+      <img id="catalog-cover" alt="">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close plant collection">
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+      <p class="eyebrow">Kushwaha Nursery</p>
+      <h2 id="catalog-heading">Plant Collection</h2>
+    </div>
+    <div class="catalog-tools">
+      <label class="search-box">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+        <input id="plant-search" type="search" placeholder="Search for a plant…" aria-label="Search plants" autocomplete="off">
+      </label>
+      <div class="filter-list" role="group" aria-label="Filter plants by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="indoor" aria-pressed="false">Indoor</button>
+        <button class="filter-btn" type="button" data-filter="outdoor" aria-pressed="false">Outdoor</button>
+        <button class="filter-btn" type="button" data-filter="flowering" aria-pressed="false">Flowering</button>
+        <button class="filter-btn" type="button" data-filter="plantations" aria-pressed="false">Plantations</button>
+      </div>
+      <span class="sr-only" id="search-status" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="catalog-list" id="catalog-list" aria-label="Plants"></ul>
+    <div class="catalog-footer">
+      Looking for another variety?
+      <a href="#inquiry" data-interest="general">Ask the nursery</a>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="photo-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-stage" id="viewer-stage">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close photograph">
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+      <img id="viewer-image" alt="">
+    </div>
+    <div class="viewer-bottom">
+      <h2 id="viewer-title" aria-live="polite">Nursery Gallery</h2>
+      <div class="arrow-group">
+        <button class="circle-btn light" id="viewer-prev" type="button" aria-label="Previous photograph">
+          <svg class="icon arrow-left" aria-hidden="true"><use href="#arrow-right"/></svg>
+        </button>
+        <button class="circle-btn light" id="viewer-next" type="button" aria-label="Next photograph">
+          <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => Array.from(document.querySelectorAll(selector));
+      const byId = id => document.getElementById(id);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const mobileNav = window.matchMedia('(max-width: 960px)');
+      const header = byId('site-header');
+      const menuToggle = byId('menu-toggle');
+      const navShade = byId('nav-shade');
+      const plantsToggle = byId('plants-toggle');
+      const dropdown = byId('plant-dropdown');
+      const navPlantGroup = byId('nav-plant-group');
+      const catalog = byId('catalog');
+      const viewer = byId('photo-viewer');
+
+      function syncScrollLock() {
+        const locked = header.classList.contains('menu-open') || Boolean($('dialog[open]'));
+        document.documentElement.classList.toggle('overlay-open', locked);
+      }
+
+      function setDropdown(open) {
+        dropdown.hidden = !open;
+        plantsToggle.setAttribute('aria-expanded', String(open));
+      }
+
+      function setMenu(open) {
+        header.classList.toggle('menu-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navShade.hidden = !open;
+        if (!open) setDropdown(false);
+        syncScrollLock();
+      }
+
+      menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+      navShade.addEventListener('click', () => setMenu(false));
+      plantsToggle.addEventListener('click', () => setDropdown(dropdown.hidden));
+      mobileNav.addEventListener('change', () => setMenu(false));
+
+      document.addEventListener('click', event => {
+        if (!navPlantGroup.contains(event.target)) setDropdown(false);
+      });
+
+      document.addEventListener('focusin', event => {
+        if (!navPlantGroup.contains(event.target) && !dropdown.hidden) setDropdown(false);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !$('dialog[open]')) {
+          if (!dropdown.hidden) {
+            setDropdown(false);
+            plantsToggle.focus();
+          } else if (header.classList.contains('menu-open')) {
+            setMenu(false);
+            menuToggle.focus();
+          }
+        }
+        if (event.key === 'Tab' && header.classList.contains('menu-open')) {
+          const focusable = [...header.querySelectorAll('a,button')].filter(el => el.getClientRects().length);
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      const navItems = $$('[data-nav]');
+      const sections = ['home', 'plants', 'services', 'about', 'gallery', 'inquiry'].map(byId);
+      let scrollPending = false;
+
+      function updateNavigation() {
+        header.classList.toggle('solid', window.scrollY > 34);
+        let current = 'home';
+        const threshold = Math.min(window.innerHeight * .32, 220);
+        sections.forEach(section => {
+          if (section.getBoundingClientRect().top <= threshold) current = section.id;
+        });
+        navItems.forEach(link => {
+          if (link.dataset.nav === current) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        scrollPending = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollPending) {
+          scrollPending = true;
+          requestAnimationFrame(updateNavigation);
+        }
+      }, { passive: true });
+      updateNavigation();
+
+      function attachSwipe(element, onPrevious, onNext) {
+        let startX = 0;
+        let startY = 0;
+        let active = false;
+        element.addEventListener('touchstart', event => {
+          if (event.touches.length !== 1 || event.target.closest('button,a,input,textarea,select')) {
+            active = false;
+            return;
+          }
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+          active = true;
+        }, { passive: true });
+        element.addEventListener('touchend', event => {
+          if (!active || !event.changedTouches.length) return;
+          const deltaX = event.changedTouches[0].clientX - startX;
+          const deltaY = event.changedTouches[0].clientY - startY;
+          active = false;
+          if (Math.abs(deltaX) > 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+            deltaX > 0 ? onPrevious() : onNext();
+          }
+        }, { passive: true });
+        element.addEventListener('touchcancel', () => { active = false; }, { passive: true });
+      }
+
+      /* Hero carousel */
+      const slides = [
+        {
+          eyebrow: 'Welcome to Kushwaha Nursery',
+          first: 'Nature’s beauty,',
+          second: 'grown with care.',
+          description: 'Discover lush indoor and outdoor plants, vibrant flowers, and expert plantation services for every space.',
+          primary: 'Explore Plants',
+          target: '#plants',
+          secondary: 'Our Services',
+          secondaryTarget: '#services'
+        },
+        {
+          eyebrow: 'The indoor collection',
+          first: 'Greener rooms,',
+          second: 'calmer days.',
+          description: 'From compact desk plants to statement palms, find fresh foliage that fits the light and rhythm of your home.',
+          primary: 'Indoor Plants',
+          target: '#plants',
+          category: 'indoor',
+          secondary: 'Inquire Now',
+          secondaryTarget: '#inquiry',
+          interest: 'indoor'
+        },
+        {
+          eyebrow: 'Flowering plants',
+          first: 'Life in bloom,',
+          second: 'season by season.',
+          description: 'Bring colour and fragrance to your garden with flowering plants for balconies, borders and sunny corners.',
+          primary: 'Explore Flowers',
+          target: '#plants',
+          category: 'flowering',
+          secondary: 'Inquire Now',
+          secondaryTarget: '#inquiry',
+          interest: 'flowering'
+        },
+        {
+          eyebrow: 'Gardens & plantations',
+          first: 'Space to grow,',
+          second: 'roots to last.',
+          description: 'From private gardens to large-scale tree planting, let us help you create a landscape that grows beautifully.',
+          primary: 'Our Services',
+          target: '#services',
+          secondary: 'Inquire Now',
+          secondaryTarget: '#inquiry',
+          interest: 'plantation-service'
+        }
+      ];
+
+      const heroPhotos = $$('.hero-photo');
+      const heroCopy = byId('hero-copy');
+      const heroTitle = byId('hero-title');
+      const primary = byId('hero-primary');
+      const secondary = byId('hero-secondary');
+      let currentSlide = 0;
+      let copyAnimation;
+
+      function fitHeroTitle() {
+        heroTitle.style.fontSize = '';
+        if (window.innerWidth > 740) return;
+        const available = byId('home').querySelector('.hero-content').clientWidth;
+        const spans = [byId('hero-line-one'), byId('hero-line-two')];
+        const width = Math.max(...spans.map(span => {
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          return range.getBoundingClientRect().width;
+        }));
+        if (width > available - 3) {
+          const size = parseFloat(getComputedStyle(heroTitle).fontSize);
+          heroTitle.style.fontSize = (size * (available - 5) / width) + 'px';
+        }
+      }
+
+      function goToSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        const slide = slides[currentSlide];
+
+        heroPhotos.forEach((image, i) => image.classList.toggle('active', i === currentSlide));
+        byId('hero-eyebrow').textContent = slide.eyebrow;
+        byId('hero-line-one').textContent = slide.first;
+        byId('hero-line-two').textContent = slide.second;
+        byId('hero-description').textContent = slide.description;
+        byId('hero-primary-text').textContent = slide.primary;
+        primary.href = slide.target;
+        if (slide.category) primary.dataset.catalog = slide.category;
+        else delete primary.dataset.catalog;
+
+        secondary.textContent = slide.secondary;
+        secondary.href = slide.secondaryTarget;
+        if (slide.interest) secondary.dataset.interest = slide.interest;
+        else delete secondary.dataset.interest;
+
+        byId('slide-index').textContent = String(currentSlide + 1).padStart(2, '0');
+        byId('slide-meter-fill').style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+
+        fitHeroTitle();
+        if (!reducedMotion.matches && heroCopy.animate) {
+          if (copyAnimation) copyAnimation.cancel();
+          copyAnimation = heroCopy.animate([
+            { opacity: .2, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 540, easing: 'cubic-bezier(.22,.65,.3,1)' });
+        }
+      }
+
+      byId('hero-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      byId('hero-next').addEventListener('click', () => goToSlide(currentSlide + 1));
+      $('.hero-pager').addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          goToSlide(currentSlide + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      attachSwipe(byId('home'), () => goToSlide(currentSlide - 1), () => goToSlide(currentSlide + 1));
+      if (document.fonts) document.fonts.ready.then(fitHeroTitle);
+      fitHeroTitle();
+
+      /* Services */
+      const serviceItems = $$('.service-item');
+      serviceItems.forEach(item => {
+        item.addEventListener('toggle', () => {
+          if (item.open) {
+            serviceItems.forEach(other => {
+              if (other !== item) other.open = false;
+            });
+          }
+        });
+      });
+
+      /* Dialog behavior */
+      function openDialog(dialog) {
+        if (!dialog.open) dialog.showModal();
+        syncScrollLock();
+      }
+
+      function closeDialog(dialog) {
+        if (dialog.open) dialog.close();
+        syncScrollLock();
+      }
+
+      $$('dialog').forEach(dialog => {
+        dialog.addEventListener('close', syncScrollLock);
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) {
+            closeDialog(dialog);
+          }
+        });
+        dialog.querySelectorAll('[data-close-dialog]').forEach(button => {
+          button.addEventListener('click', () => closeDialog(dialog));
+        });
+      });
+
+      /* Collection browser */
+      const categories = {
+        all: { name: 'Plant Collection', icon: 'leaf' },
+        indoor: { name: 'Indoor Plants', icon: 'leaf' },
+        outdoor: { name: 'Outdoor Plants', icon: 'plant' },
+        flowering: { name: 'Flowering Plants', icon: 'flower' },
+        plantations: { name: 'Plantations', icon: 'tree' }
+      };
+
+      const plants = [
+        { group: 'indoor', name: 'Monstera Deliciosa', detail: 'Bold, split foliage for bright, indirect light.' },
+        { group: 'indoor', name: 'Snake Plant', detail: 'Upright leaves and an easy-care nature.' },
+        { group: 'indoor', name: 'Areca Palm', detail: 'Soft, arching fronds for well-lit rooms.' },
+        { group: 'indoor', name: 'Money Plant', detail: 'Trailing greenery for shelves and hanging pots.' },
+        { group: 'indoor', name: 'Peace Lily', detail: 'Glossy foliage and elegant white blooms.' },
+        { group: 'indoor', name: 'ZZ Plant', detail: 'Resilient foliage suited to lower-light rooms.' },
+        { group: 'outdoor', name: 'Croton', detail: 'Colourful foliage for bright patios and borders.' },
+        { group: 'outdoor', name: 'Golden Duranta', detail: 'A bright, leafy choice for low borders and hedges.' },
+        { group: 'outdoor', name: 'Ficus Panda', detail: 'Compact greenery for garden features and planters.' },
+        { group: 'outdoor', name: 'Bamboo Palm', detail: 'Graceful foliage for shaded outdoor areas.' },
+        { group: 'outdoor', name: 'Garden Fern', detail: 'Soft, textured foliage for sheltered corners.' },
+        { group: 'flowering', name: 'Hibiscus', detail: 'Large, richly coloured flowers for sunny gardens.' },
+        { group: 'flowering', name: 'Rose', detail: 'Classic blooms for sunny beds and large pots.' },
+        { group: 'flowering', name: 'Jasmine', detail: 'Fragrant flowers for balconies and garden edges.' },
+        { group: 'flowering', name: 'Bougainvillea', detail: 'Vivid colour for sunny walls and entrances.' },
+        { group: 'flowering', name: 'Marigold', detail: 'Cheerful seasonal flowers for beds and borders.' },
+        { group: 'flowering', name: 'Champa', detail: 'A fragrant flowering tree for open garden spaces.' },
+        { group: 'plantations', name: 'Neem Sapling', detail: 'A shade tree for spacious outdoor planting.' },
+        { group: 'plantations', name: 'Mango Sapling', detail: 'A fruit tree for orchards and large home gardens.' },
+        { group: 'plantations', name: 'Guava Sapling', detail: 'A fruit-bearing choice for sunny outdoor spaces.' },
+        { group: 'plantations', name: 'Gulmohar', detail: 'A broad-canopied tree with striking seasonal flowers.' },
+        { group: 'plantations', name: 'Jamun Sapling', detail: 'A long-lived fruit and shade tree for open land.' }
+      ];
+
+      const catalogList = byId('catalog-list');
+      const plantSearch = byId('plant-search');
+      const catalogCover = byId('catalog-cover');
+      let activeFilter = 'all';
+
+      function renderPlants() {
+        const query = plantSearch.value.toLowerCase().trim();
+        const results = plants.map((plant, index) => ({ ...plant, index })).filter(plant => {
+          const typeMatch = activeFilter === 'all' || plant.group === activeFilter;
+          const searchable = [plant.name, plant.detail, categories[plant.group].name].join(' ').toLowerCase();
+          return typeMatch && searchable.includes(query);
+        });
+
+        if (results.length) {
+          catalogList.innerHTML = results.map(plant => `
+            <li class="plant-row">
+              <span class="plant-icon">
+                <svg class="icon" aria-hidden="true"><use href="#${categories[plant.group].icon}"/></svg>
+              </span>
+              <div class="plant-row-copy">
+                <h3>${plant.name}</h3>
+                <p>${plant.detail}</p>
+              </div>
+              <button class="plant-request" type="button" data-plant-index="${plant.index}" aria-label="Inquire about ${plant.name}">
+                Inquire
+                <svg class="icon" aria-hidden="true"><use href="#arrow-diagonal"/></svg>
+              </button>
+            </li>`).join('');
+        } else {
+          catalogList.innerHTML = '<li class="catalog-empty">No matching plants found.<br>Try another name or ask the nursery about availability.</li>';
+        }
+        byId('search-status').textContent = results.length + (results.length === 1 ? ' plant found' : ' plants found');
+        catalogList.scrollTop = 0;
+      }
+
+      function setFilter(filter) {
+        activeFilter = categories[filter] ? filter : 'all';
+        byId('catalog-heading').textContent = categories[activeFilter].name;
+        $$('.filter-btn').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter));
+        });
+
+        const coverSource = activeFilter === 'all' ? heroPhotos[0] :
+          $(`.collection-card[data-catalog="${activeFilter}"] img`);
+        catalogCover.classList.remove('image-unavailable');
+        catalogCover.dataset.backup = coverSource.dataset.backup || '1407305';
+        catalogCover.src = coverSource.currentSrc || coverSource.src;
+        renderPlants();
+      }
+
+      function openCatalog(filter) {
+        setMenu(false);
+        setDropdown(false);
+        plantSearch.value = '';
+        setFilter(filter);
+        openDialog(catalog);
+      }
+
+      plantSearch.addEventListener('input', renderPlants);
+      $$('.filter-btn').forEach(button => {
+        button.addEventListener('click', () => setFilter(button.dataset.filter));
+      });
+
+      /* Gallery and lightbox */
+      const rail = byId('gallery-rail');
+      const tiles = $$('.gallery-tile');
+      const previousGallery = byId('gallery-prev');
+      const nextGallery = byId('gallery-next');
+      const viewerImage = byId('viewer-image');
+      let imageIndex = 0;
+
+      function updateGalleryButtons() {
+        previousGallery.disabled = rail.scrollLeft < 3;
+        nextGallery.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 3;
+      }
+
+      function moveGallery(direction) {
+        const step = tiles[1].offsetLeft - tiles[0].offsetLeft;
+        rail.scrollBy({
+          left: direction * step,
+          behavior: reducedMotion.matches ? 'auto' : 'smooth'
+        });
+      }
+
+      previousGallery.addEventListener('click', () => moveGallery(-1));
+      nextGallery.addEventListener('click', () => moveGallery(1));
+      rail.addEventListener('scroll', updateGalleryButtons, { passive: true });
+      updateGalleryButtons();
+
+      function showPhoto(index) {
+        imageIndex = (index + tiles.length) % tiles.length;
+        const tile = tiles[imageIndex];
+        const image = tile.querySelector('img');
+        const source = new URL(image.currentSrc || image.src, document.baseURI);
+        source.searchParams.set('w', '1800');
+        if (source.hostname.includes('unsplash')) source.searchParams.set('q', '87');
+        viewerImage.classList.remove('image-unavailable');
+        viewerImage.dataset.backup = image.dataset.backup || '1407305';
+        viewerImage.src = source.href;
+        viewerImage.alt = image.alt;
+        byId('viewer-title').textContent = tile.dataset.caption;
+      }
+
+      tiles.forEach((tile, index) => {
+        tile.addEventListener('click', () => {
+          showPhoto(index);
+          openDialog(viewer);
+        });
+      });
+      byId('viewer-prev').addEventListener('click', () => showPhoto(imageIndex - 1));
+      byId('viewer-next').addEventListener('click', () => showPhoto(imageIndex + 1));
+      viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          showPhoto(imageIndex + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      attachSwipe(byId('viewer-stage'), () => showPhoto(imageIndex - 1), () => showPhoto(imageIndex + 1));
+
+      /* Inquiry form */
+      const form = byId('inquiry-form');
+      const result = byId('inquiry-result');
+      const nameField = byId('visitor-name');
+      const contactField = byId('visitor-contact');
+      const interestField = byId('visitor-interest');
+      const cityField = byId('visitor-city');
+      const messageField = byId('visitor-message');
+      const plantTag = byId('selected-plant');
+      const copyPreview = byId('copy-preview');
+      const copyLabel = byId('copy-label');
+      let selectedPlant = '';
+      let draftedMessage = '';
+      let copyTimer;
+
+      function setSelectedPlant(name = '') {
+        selectedPlant = name;
+        byId('selected-plant-name').textContent = name;
+        plantTag.hidden = !name;
+      }
+
+      function showInquiryForm() {
+        form.hidden = false;
+        result.hidden = true;
+        copyPreview.hidden = true;
+        copyLabel.textContent = 'Copy Details';
+      }
+
+      function prefillInquiry(interest, plant = '') {
+        showInquiryForm();
+        interestField.value = interest;
+        setSelectedPlant(plant);
+      }
+
+      function scrollToInquiry() {
+        requestAnimationFrame(() => {
+          byId('inquiry').scrollIntoView({
+            behavior: reducedMotion.matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      }
+
+      catalogList.addEventListener('click', event => {
+        const request = event.target.closest('[data-plant-index]');
+        if (!request) return;
+        const plant = plants[Number(request.dataset.plantIndex)];
+        if (!plant) return;
+        closeDialog(catalog);
+        prefillInquiry(plant.group, plant.name);
+        scrollToInquiry();
+      });
+
+      document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-catalog]');
+        if (trigger && trigger.dataset.catalog) {
+          event.preventDefault();
+          openCatalog(trigger.dataset.catalog);
+          return;
+        }
+
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        setMenu(false);
+        setDropdown(false);
+
+        if (link.getAttribute('href') === '#inquiry') {
+          if (catalog.open) closeDialog(catalog);
+          if (link.dataset.interest) prefillInquiry(link.dataset.interest);
+          else if (form.hidden) showInquiryForm();
+        }
+      });
+
+      byId('remove-selected').addEventListener('click', () => setSelectedPlant());
+      interestField.addEventListener('change', () => setSelectedPlant());
+
+      function validateContact() {
+        const value = contactField.value.trim();
+        const digits = value.replace(/\D/g, '');
+        const validPhone = /^\+?[\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        contactField.setCustomValidity(!value || validPhone || validEmail ? '' : 'Enter a valid phone number or email address.');
+      }
+
+      nameField.addEventListener('input', () => nameField.setCustomValidity(''));
+      contactField.addEventListener('input', () => contactField.setCustomValidity(''));
+      contactField.addEventListener('blur', validateContact);
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const visitor = nameField.value.trim();
+        const contact = contactField.value.trim();
+        nameField.setCustomValidity(visitor ? '' : 'Please enter your name.');
+        validateContact();
+        if (!contact) contactField.setCustomValidity('Please provide a phone number or email address.');
+        if (!form.reportValidity()) return;
+
+        const interest = interestField.selectedOptions[0].textContent.trim();
+        const city = cityField.value.trim();
+        const message = messageField.value.trim();
+        const subject = 'Nursery inquiry — ' + (selectedPlant || interest);
+
+        const lines = [
+          'Hello Kushwaha Nursery,',
+          '',
+          'I would like to inquire about ' + (selectedPlant || interest) + '.',
+          '',
+          'Name: ' + visitor,
+          'Phone or email: ' + contact,
+          'Interested in: ' + interest
+        ];
+        if (selectedPlant) lines.push('Plant: ' + selectedPlant);
+        if (city) lines.push('City / Area: ' + city);
+        if (message) lines.push('', 'Message:', message);
+        lines.push('', 'Please share the relevant details and pricing.', '', 'Thank you,', visitor);
+
+        draftedMessage = lines.join('\r\n');
+        const mailLink = form.getAttribute('action') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draftedMessage);
+        byId('open-email').href = mailLink;
+        copyPreview.value = draftedMessage;
+        form.hidden = true;
+        result.hidden = false;
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+
+        try {
+          window.location.href = mailLink;
+        } catch (_) {
+          copyPreview.hidden = false;
+        }
+      });
+
+      byId('copy-inquiry').addEventListener('click', async () => {
+        clearTimeout(copyTimer);
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(draftedMessage);
+            copied = true;
+          }
+        } catch (_) {}
+
+        if (!copied) {
+          copyPreview.hidden = false;
+          copyPreview.focus();
+          copyPreview.select();
+          try { copied = document.execCommand('copy'); } catch (_) {}
+          if (copied) copyPreview.hidden = true;
+        }
+        copyLabel.textContent = copied ? 'Copied!' : 'Select and copy below';
+        copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy Details'; }, 3000);
+      });
+
+      byId('edit-inquiry').addEventListener('click', () => {
+        showInquiryForm();
+        nameField.focus({ preventScroll: true });
+      });
+
+      byId('new-inquiry').addEventListener('click', () => {
+        form.reset();
+        setSelectedPlant();
+        nameField.setCustomValidity('');
+        contactField.setCustomValidity('');
+        showInquiryForm();
+        nameField.focus({ preventScroll: true });
+      });
+
+      window.addEventListener('resize', () => {
+        fitHeroTitle();
+        updateGalleryButtons();
+        updateNavigation();
+      }, { passive: true });
+
+      window.addEventListener('load', () => {
+        fitHeroTitle();
+        updateGalleryButtons();
+        updateNavigation();
+      });
+
+      byId('current-year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
 </html>
